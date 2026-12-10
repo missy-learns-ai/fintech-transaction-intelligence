@@ -68,25 +68,30 @@ This project will help answer questions such as:
 - Are there unusual balance or transaction patterns?
 - Which customers or recipients show suspicious activity?
 
+## Guided Portfolio Build
+
+The current goal is an end-to-end analytics engineering and visualisation project for reliable transaction reporting and fraud-review prioritisation.
+
+- [Business scope and metric definitions](docs/project_brief.md)
+- [Guided checkpoints and current validation limits](docs/guided_build.md)
+- [Read-only source profiling SQL](analyses/profile_paysim_source.sql)
+
+PaySim is synthetic. Findings describe this simulation; transaction value is not company revenue, and fraud-labelled value is not realised loss.
+
 ## Current Status
 
-Project setup is in progress.
+The repository contains 14 SQL models across staging, intermediate, core, and reporting layers, plus YAML tests and four singular SQL tests.
 
-Initial steps:
+The earlier setup notes report that PaySim was loaded into Snowflake. The warehouse contents, successful dbt execution, and dashboard outputs have not yet been verified in this guided build.
 
-- PaySim data loaded into Snowflake
-- GitHub repository setup
-- dbt project setup planned next
+The first checkpoint defines the business contract, profiles the raw source, and corrects the source YAML property-file version.
 
 ## Future Work
 
-Planned next steps include:
-
-- Configure dbt with Snowflake
-- Define dbt sources
-- Build staging models
-- Build intermediate transformation models
-- Build marts for customer, finance, and fraud analytics
-- Add dbt tests and documentation
-- Create BI dashboards
-- Write an analytical investigation
+- Run source profiling and establish record identity and source semantics
+- Validate current models, joins, historical windows, and reconciliation rules
+- Add raw-to-fact and mart-to-fact reconciliation checks
+- Record successful build results and document the runtime environment
+- Add repeatable loading, incremental/backfill validation, and CI
+- Build a business-facing dashboard with verified metrics
+- Publish an analytical case study with measured findings and limitations
