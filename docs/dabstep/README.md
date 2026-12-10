@@ -1,22 +1,26 @@
 # Payment Operations Analytics Platform — DABstep
 
-Status: design proposal, checkpoint 1. No DABstep data has been loaded or profiled, and no DABstep SQL models have been implemented.
+Status: Discovery and Scoping v1 documented; Data Source Assessment is the next stage. The architecture and models below are provisional reference designs. No DABstep data has been loaded or profiled, and no DABstep SQL models have been implemented.
 
 Working branch: `codex/dabstep-payment-operations`
 
 This branch begins the guided migration from the existing PaySim/Snowflake project to Adyen DABstep, Databricks, and dbt Core. The existing root dbt project still targets the previous dataset. This document describes the new design; it is not a claim that the pipeline already runs.
 
-## Guided checkpoints
+## Guided stages
 
-| Checkpoint | What we will do together | Deliverable |
+The workflow starts with the executive decision and then tests whether the source data can support it. Final architecture and development follow the assessment.
+
+| Stage | What we will do together | Deliverable / status |
 | --- | --- | --- |
-| 1 — Architecture and modelling | Understand the layers, choose the payment grain, sketch relationships | This initial design |
-| 2 — Inspect the actual files | Check columns, keys, types, categories, date coverage, and join coverage | Source inventory and profiling report; revised model |
-| 3 — Analytical questions | Connect stakeholder decisions to supported metrics and precise denominators | Question-to-metric contract |
-| 4 — Build the pipeline | Configure Databricks and dbt; ingest Bronze; implement Silver and Gold in small steps | Tested and documented models |
-| 5 — Visualisation | Build overview, merchant diagnostics, and investigation views | Dashboard and short analytical narrative |
+| 1 — Discovery and Scoping | Define stakeholder, decision, executive questions, scope, and success criteria | [Discovery v1](01_discovery_and_scoping.md) documented |
+| 2 — Data Source Assessment | Profile files; validate relationships/grains; assess quality, change behaviour, access, privacy, and retention | [Assessment plan](02_data_source_assessment.md); execution pending |
+| 3 — Architecture and modelling | Use assessment evidence to finalise medallion layers, facts/dimensions, and metric contracts | The sketches below are provisional |
+| 4 — Development and validation | Implement ingestion, dbt models, tests, and documentation in guided steps | Not started |
+| 5 — Analysis and visualisation | Answer the scoped questions, build the dashboard, and explain investigation priorities | Not started |
 
-We have a provisional use case: a Head of Payment Operations reviewing processor refusals and fraudulent-dispute indicators. Detailed questions and aggregation choices will be revisited after profiling.
+**Current focus:** Discovery and Scoping. Data assessment must establish which questions and candidate keys are supported before the model is finalised.
+
+The following sections preserve the earlier architecture discussion as a design reference, not as the active development plan.
 
 ## 1. Source and scope
 
@@ -162,7 +166,7 @@ Planned paths:
 
 These directories and models have not been created yet. Physical schema naming will be configured explicitly when setting up dbt; folder names alone do not control Databricks schemas. Keep credentials outside Git.
 
-## Checkpoint 1 learning outcome
+## Architecture learning outcome (Stage 3 reference)
 
 Before writing SQL, be able to explain:
 
@@ -171,7 +175,7 @@ Before writing SQL, be able to explain:
 3. Why the payment fact and merchant-day mart have different grains.
 4. Why joining merchant metadata must not change the payment count.
 
-Next: inspect the actual files, validate this draft, and define the first metric contract before implementation.
+Current sequence: [Discovery and Scoping](01_discovery_and_scoping.md), then [Data Source Assessment](02_data_source_assessment.md), then finalise this design and the metric contracts. Implementation follows those stages.
 
 ## References
 
